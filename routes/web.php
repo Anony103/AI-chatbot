@@ -41,6 +41,50 @@ Route::middleware('auth')->get('/test-openai', function () {
     return view('test-openai', compact('apiKey'));
 });
 
+Route::middleware('auth')->get('/test-openai-direct', function () {
+    $apiKey = config('services.openai.key');
+    
+    dd([
+        'api_key_exists' => !empty($apiKey),
+        'api_key_length' => strlen($apiKey ?? ''),
+        'api_key_prefix' => substr($apiKey ?? '', 0, 7),
+        'env_value' => env('OPENAI_API_KEY') ? 'Set in .env' : 'NOT set in .env',
+    ]);
+});
+
+
+Route::middleware('auth')->get('/test-openai-call', function () {
+    $apiKey = config('services.openai.key');
+    
+    try {
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $apiKey,
+            'Content-Type' => 'application/json',
+        ])
+        ->timeout(30)
+        ->post('https://api.openai.com/v1/chat/completions', [
+            'model' => 'gpt-4o-mini',
+            'messages' => [
+                ['role' => 'system', 'content' => 'You are a helpful assistant.'],
+                ['role' => 'user', 'content' => 'Say hello']
+            ],
+            'max_tokens' => 50,
+        ]);
+
+        return response()->json([
+            'success' => $response->successful(),
+            'status' => $response->status(),
+            'response' => $response->json(),
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => $e->getMessage(),
+            'trace' => $e->getTraceAsString()
+        ], 500);
+    }
+});
+
 
 require __DIR__.'/auth.php';
 

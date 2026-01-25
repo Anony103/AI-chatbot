@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    /* Smooth scrollbar */
+    .chat-body::-webkit-scrollbar {
+        width: 6px;
+    }
+    .chat-body::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 6px;
+    }
+</style>
     <title>{{ config('app.name', 'Financial Chatbot') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

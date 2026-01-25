@@ -1,17 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-white rounded-lg shadow-lg overflow-hidden" style="height: calc(100vh - 200px);">
-        <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-4">
-            <div class="flex items-center space-x-3">
-                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl">🤖</div>
-                <div>
-                    <h2 class="text-lg font-semibold">FinanceBot AI Assistant</h2>
-                    <p class="text-sm text-blue-100">Your personal financial advisor</p>
-                </div>
+<div class="max-w-4xl mx-auto px-4 py-6">
+    <div class="bg-white rounded-xl shadow-md flex flex-col h-[75vh] overflow-hidden" style="height: calc(100vh - 200px);">
+        <div class="flex items-center gap-3 bg-gradient-to-r from-blue-600 to-blue-500 px-6 py-4 text-white">
+            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                🤖
+            </div>
+            <div>
+                <h2 class="text-lg font-semibold">FinanceBot AI Assistant</h2>
+                <p class="text-xs opacity-90">Your personal financial advisor</p>
             </div>
         </div>
+
 
         <div id="chatMessages" class="flex-1 overflow-y-auto p-6 space-y-4" style="height: calc(100% - 180px);">
             <div class="flex items-start space-x-3">
@@ -131,9 +132,9 @@
 
     function addBotMessage(message, time) {
         const messageHtml = `
-            <div class="flex items-start space-x-3">
-                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">🤖</div>
-                <div class="bg-gray-100 rounded-lg rounded-tl-none p-4 max-w-md">
+            <div class="flex items-start gap-3 max-w-[85%]">
+                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">🤖</div>
+                <div class=""bg-gray-100 text-gray-800 px-4 py-3 rounded-xl rounded-tl-none text-sm leading-relaxed">
                     <p class="text-sm text-gray-800 whitespace-pre-line">${escapeHtml(message)}</p>
                     <p class="text-xs text-gray-500 mt-1">${time}</p>
                 </div>
